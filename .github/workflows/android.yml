@@ -1,7 +1,5 @@
 name: Android NDK Build
 
-# This tells GitHub to run the build every time you commit code, 
-# and also gives you a manual "Run workflow" button.
 on:
   push:
     branches: [ "main" ]
@@ -21,10 +19,11 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: gradle
 
-      # GitHub Actions runners already have the Android SDK and NDK installed!
-      # We just need to make sure our Gradle script is allowed to execute.
+      # FIX: Force the server to generate the missing wrapper files for us!
+      - name: Generate Gradle Wrapper
+        run: gradle wrapper --gradle-version 8.4
+
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
