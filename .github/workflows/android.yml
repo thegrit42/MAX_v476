@@ -20,18 +20,19 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      # DIAGNOSTIC: Show exactly what folders exist in the root
+      # DIAGNOSTIC: This will print the raw files to the log so we can see the casing
       - name: Debug File Structure
         run: |
           echo "=== ROOT DIRECTORY CONTENTS ==="
           ls -R
 
+      # FIX: Force a fresh generation of the wrapper binaries
       - name: Generate Gradle Wrapper
-        run: gradle wrapper --gradle-version 8.4
+        run: gradle wrapper --gradle-version 8.4 --no-daemon
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      # FIX: Force execution directly on the app module block
+      # FIX: Added --no-daemon to kill the looping internal server crash
       - name: Build Debug APK with C++ Engine
-        run: ./gradlew :app:assembleDebug --stacktrace
+        run: ./gradlew :app:assembleDebug --stacktrace --no-daemon
