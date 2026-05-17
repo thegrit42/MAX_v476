@@ -11,9 +11,10 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven { url = uri("https://jitpack.io") }
     }
 }
 
 rootProject.name = "Max"
+
+// THIS is the magic line we were missing. It tells Gradle to compile the app folder.
 include(":app")
