@@ -20,18 +20,18 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      # FIX: Force the server to generate the missing wrapper files for us!
+      # DIAGNOSTIC: Show exactly what folders exist in the root
+      - name: Debug File Structure
+        run: |
+          echo "=== ROOT DIRECTORY CONTENTS ==="
+          ls -R
+
       - name: Generate Gradle Wrapper
         run: gradle wrapper --gradle-version 8.4
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
+      # FIX: Force execution directly on the app module block
       - name: Build Debug APK with C++ Engine
-        run: ./gradlew assembleDebug --stacktrace
-
-      - name: Upload APK to Artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: Max-App-Debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+        run: ./gradlew :app:assembleDebug --stacktrace
